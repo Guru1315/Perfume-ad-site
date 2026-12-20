@@ -43,6 +43,7 @@ continuity, docking accuracy), on an Intel UHD laptop GPU.
 | 10 | Phone pass | Device tier, phone layouts for every section, touch, real-phone check over Wi-Fi |
 | 11 | Photos + menu | Free-licence perfume-bottle photos in every photo slot, a working full-screen menu, real contact email |
 | 12 | Bag + French | Slide-in bag with quantities, subtotal and demo checkout; full EN / FR translation; both remembered between visits |
+| 13 | Sound | Web Audio effects synthesised live (spray, bloom, glass clink, whoosh, ticks, swishes, chime); on/off button, remembered; levels measured offline so no effect clips |
 
 ## Performance fixes that mattered
 

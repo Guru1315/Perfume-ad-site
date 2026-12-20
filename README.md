@@ -66,6 +66,7 @@ it follows your cursor, flies into its product page, turns, docks, dives through
 | ☰ **Menu** | A full-screen menu: the ten scents (each flies its bottle to its page), every section of the page, and contact |
 | 🛍️ **Bag** | “Add to bag” on every scent opens a slide-in bag: quantities, subtotal and a demo checkout (nothing is charged). The bag is remembered between visits |
 | 🇫🇷 **English / Français** | The EN / FR switch translates the whole site in place — copy, all ten scents and every note — without reloading or moving the bottle |
+| 🔊 **Sound** | Soft sound effects made live in the browser — no audio files: a spray hiss while you hold, a chord on the bloom, a glass clink and a whoosh when a bottle flies, ratchet ticks on the carousels, swishes for the menu and bag, a chime on “Add to bag”. Sound starts on your first click; the header button (in the menu on phones) turns it off and the choice is remembered |
 | 📱 **Phones** | Phone layouts for every section, touch swipe / tap / hold, lighter 3D (lower pixel ratio, lighter refraction, smaller textures) |
 
 ## 🖼️ Screenshots
@@ -120,6 +121,8 @@ The short version — the full write-up is in **[docs/HOW-IT-WORKS.md](docs/HOW-
   pre-compiled and textures uploaded behind the preloader, and phones get a lighter tier.
 - **Two languages, one data file each.** All English copy lives in one data file; a French file overlays it. Switching language
   re-renders the text only — the 3D scene and the scroll position stay put. The bag and the chosen language are saved in the browser.
+- **Sound with no audio files.** Every effect is synthesised on the spot with the Web Audio API (filtered noise for mist and air,
+  tuned partials for glass), so there is nothing to download and nothing to license. It waits for the visitor's first click, as browsers require.
 
 ## 🛠️ How it builds
 

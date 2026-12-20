@@ -119,6 +119,31 @@ Components read the copy through a small hook keyed on the current language, so 
 place without touching the 3D scene or the scroll. The few sections that measure their text (word flips, marquee, card
 ring, photo arc) rebuild on a switch. The bag and the language are saved in the browser and come back on the next visit.
 
+## Sound
+
+Every sound is synthesised when it plays, with the Web Audio API — the site ships no audio files.
+
+| Moment | Sound | How it is made |
+|---|---|---|
+| Hold to spray (intro) | A hiss that brightens as the gold ring fills | White noise through high-pass and peaking filters, opened up as the fill grows |
+| The bloom | A soft chord with a swell of air | Detuned sine/triangle voices on a D chord through a slowly opening low-pass, plus filtered noise |
+| A bottle flies | Glass clink + whoosh | Four inharmonic sine partials, like struck glass; noise through a sweeping band-pass that pans left to right |
+| Carousel and card rings | A ratchet tick per bottle or card | A very short band-passed click with a small knock under it; only while the visitor is moving it, never on the idle drift |
+| Menu and bag | Swish open / swish close | Short noise sweeps, up for open and down for close |
+| Add to bag | A two-note chime | Two glass clinks a fourth apart |
+| Language, filters, quantities, checkout, copy email | Taps and a two-note confirm | A short triangle tone that slides down |
+| Spray orb (contact) | A short spray | The intro hiss with a valve click |
+
+Everything runs through one master volume and a soft limiter, so overlapping sounds never clip. Effects are
+rate-limited, so a fast drag cannot pile up dozens of ticks.
+
+Browsers only allow sound after a click, tap or key press. The engine starts on the first one (on phones that means
+lifting the finger, so the very first hold in the intro is silent). When the tab is hidden, audio is suspended. The
+header button (the menu row on phones) mutes and unmutes; the choice is saved in the browser.
+
+Menu, bag, language, cart and page flights are all changes to the site's shared state, so their sounds are triggered
+in one place — whatever button or key caused the change sounds the same.
+
 ## Phones
 
 A device tier gives phones 1K textures, a pixel ratio ≤ 1.3, a lighter refraction pass, 2× anti-aliasing and a smaller
