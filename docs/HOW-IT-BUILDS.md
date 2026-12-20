@@ -50,6 +50,7 @@ continuity, docking accuracy), on an Intel UHD laptop GPU.
 | 12 | Bag + French | Slide-in bag with quantities, subtotal and demo checkout; full EN / FR translation; both remembered between visits |
 | 13 | Sound | Web Audio effects synthesised live (spray, bloom, glass clink, whoosh, ticks, swishes, chime); on/off button, remembered; levels measured offline so no effect clips |
 | 14 | Accounts & orders | Sign-up / sign-in / reset, the bag saved to the account, checkout that places real numbered orders (no payment), order history, delete-my-data; row-level security, attempt limits, leaked-password check, security headers. Tested end to end in headless Chrome, plus direct tampering attempts against the database API (all refused) |
+| 15 | Install as an app | Web app manifest, icons from the bottle mark, “Install the app” in the menu, a minimal service worker with an offline card. Chrome's own installability check reports no errors |
 
 ## Performance fixes that mattered
 

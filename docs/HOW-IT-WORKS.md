@@ -174,6 +174,18 @@ checkout) are a separate group of server-rendered pages without the 3D scene, so
   plus HSTS, no framing, nosniff, a strict referrer policy, a locked-down Permissions-Policy and Cross-Origin-Opener-Policy.
 - **Your data.** “Delete my ÉCORCE data” removes the orders, bag and profile, then signs out.
 
+## Installing as an app
+
+- **Manifest and icons.** A web app manifest gives the name, colours, a standalone window, icons (including a maskable one
+  for Android) drawn from the header's bottle mark, screenshots for Chrome's install dialog, and a “Your account & orders”
+  shortcut on the app icon.
+- **The Install button.** Chrome and Edge fire `beforeinstallprompt` once a site meets their install rules. The site keeps
+  that event and shows “Install the app” in the menu (in French: “Installer l’app”); one click opens the browser's own
+  install dialog. The entry disappears once the app is installed, and never shows inside the installed app.
+- **A service worker that stays out of the way.** It caches exactly one file, a self-contained offline card, and only
+  answers page loads when the network fails. Pages, sign-in, the bag and orders always come from the server, and form
+  posts and other sites' requests are never touched. The worker itself is served with `no-store`, so updates arrive at once.
+
 ## Phones
 
 A device tier gives phones 1K textures, a pixel ratio ≤ 1.3, a lighter refraction pass, 2× anti-aliasing and a smaller

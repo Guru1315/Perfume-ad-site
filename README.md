@@ -69,6 +69,7 @@ it follows your cursor, flies into its product page, turns, docks, dives through
 | 🔐 **Security** | Session in httpOnly cookies only, prices checked on the server, row-level security in the database, attempt limits on sign-in and sign-up, a leaked-password check, a strict Content Security Policy and the usual security headers |
 | 🇫🇷 **English / Français** | The EN / FR switch translates the whole site in place — copy, all ten scents and every note — without reloading or moving the bottle |
 | 🔊 **Sound** | Soft sound effects made live in the browser — no audio files: a spray hiss while you hold, a chord on the bloom, a glass clink and a whoosh when a bottle flies, ratchet ticks on the carousels, swishes for the menu and bag, a chime on “Add to bag”. Sound starts on your first click; the header button (in the menu on phones) turns it off and the choice is remembered |
+| 📲 **Install as an app** | In Chrome or Edge, “Install the app” in the menu (or the install icon in the address bar) adds ÉCORCE to the dock, Start menu or home screen. It opens in its own window with its own icon, and if the network drops it shows a branded offline card instead of the browser's error page |
 | 📱 **Phones** | Phone layouts for every section, touch swipe / tap / hold, lighter 3D (lower pixel ratio, lighter refraction, smaller textures) |
 
 ## 🖼️ Screenshots
@@ -106,6 +107,10 @@ it follows your cursor, flies into its product page, turns, docks, dives through
     <td><img src="docs/screenshots/17-checkout.jpg" alt="Checkout: delivery address and the bag, priced on the server" /></td>
     <td><img src="docs/screenshots/18-order-placed.jpg" alt="Order placed: number, summary and delivery address" /></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/20-install-menu.jpg" alt="The menu offering Install the app" /></td>
+    <td><img src="docs/screenshots/21-offline.jpg" alt="The installed app's offline card" /></td>
+  </tr>
 </table>
 
 **On a phone**
@@ -134,6 +139,8 @@ The short version — the full write-up is in **[docs/HOW-IT-WORKS.md](docs/HOW-
 - **Accounts without exposing the database.** The browser never talks to the database: sign-in, the bag and checkout all go
   through server actions, and the session lives only in httpOnly cookies. Prices are looked up on the server when an order is
   placed, and Postgres row-level security means each account can only ever read its own bag and orders.
+- **Installable, never stale.** A web app manifest and icons make it installable; the service worker only steps in when the
+  network is down (to show the offline card), so pages, the bag and orders always come fresh from the server.
 
 ## 🛠️ How it builds
 
