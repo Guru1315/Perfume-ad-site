@@ -110,9 +110,10 @@ current page (smooth-scrolled), and the contact details. Esc, Close or any link 
 
 ## Bag and languages
 
-The bag is a dummy cart kept in the site's shared state. “Add to bag” on a product hero adds one bottle and slides the
-bag in from the right; quantities can go up to 9, and the subtotal is formatted per language (€ 185 / 185 €). Checkout
-only shows a note that this is a demo. The bag and the menu never stack — opening one closes the other.
+The bag lives in the site's shared state. “Add to bag” on a product hero adds one bottle and slides the bag in from the
+right; quantities can go up to 9, and the subtotal is formatted per language (€ 185 / 185 €). Signed out, “Check out”
+asks the visitor to sign in first and then brings them straight back to checkout. The bag and the menu never stack —
+opening one closes the other.
 
 All copy sits in one English data file; a French file overlays it with translated copy, product stories and notes.
 Components read the copy through a small hook keyed on the current language, so the EN / FR switch re-renders text in
@@ -143,6 +144,35 @@ header button (the menu row on phones) mutes and unmutes; the choice is saved in
 
 Menu, bag, language, cart and page flights are all changes to the site's shared state, so their sounds are triggered
 in one place — whatever button or key caused the change sounds the same.
+
+## Accounts, orders and security
+
+The scroll pages stay static. The account pages (sign in, create an account, forgotten password, your account, an order,
+checkout) are a separate group of server-rendered pages without the 3D scene, so they load instantly and never pay for WebGL.
+
+- **Who talks to the database.** Only the server. Sign-in, sign-up, the bag, checkout and profile changes are server actions;
+  the browser never sees a database key or a token. The session is kept in httpOnly, Secure, SameSite=Lax cookies that page
+  scripts cannot read, and a small request guard refreshes it and keeps signed-out visitors away from account pages.
+- **Accounts.** Email + password on Supabase Auth. New passwords need 10+ characters, may not contain the email name, and are
+  checked against known data breaches: only the first five characters of the password's SHA-1 hash leave the server
+  (k-anonymity), never the password. Sign-in answers the same way whether the email exists or not.
+- **Attempt limits.** Sign-in (per address and per network), sign-up, password resets, password changes and bag saves are
+  counted in Postgres, so the limits hold across every server instance. Only the site's server can count an attempt: the
+  database checks a secret first. If the counter can't be reached, the action is refused rather than let through.
+- **The bag follows the account.** On sign-in, the bag in this browser is merged with the saved one (larger quantity wins);
+  later changes are saved a moment after they happen. Signing out clears the bag from that browser, so a shared computer
+  doesn't show the last person's bag.
+- **Orders.** Checkout sends only the delivery address and a one-time key; the database builds the order from the saved bag
+  and the catalogue's prices, inside one transaction with a per-account lock. Sending the same key twice returns the same
+  order, so a double click never orders twice. Orders are numbered (EC-001001, …). No payment is taken.
+- **Row-level security.** Every table has policies: anyone can read the catalogue; an account can read and change only its
+  own profile and bag, and only read its own orders. Orders can't be written directly at all — only through the checkout
+  function. Database functions run with an empty search path, and grants are trimmed to exactly what the site uses.
+- **Validation.** Every form is checked on the server with strict schemas (lengths, plain text only, a postcode pattern,
+  a list of delivery countries), and again by constraints in the database.
+- **Headers.** A Content Security Policy that only allows the site's own scripts, styles, images, fonts and requests,
+  plus HSTS, no framing, nosniff, a strict referrer policy, a locked-down Permissions-Policy and Cross-Origin-Opener-Policy.
+- **Your data.** “Delete my ÉCORCE data” removes the orders, bag and profile, then signs out.
 
 ## Phones
 

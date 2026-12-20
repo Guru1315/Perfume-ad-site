@@ -8,20 +8,25 @@
 | 3D | three.js via React Three Fiber + drei, post-processing output pass |
 | Motion | GSAP + ScrollTrigger, Lenis smooth scroll — all on one shared ticker |
 | State | Zustand for page mode / selection; plain mutable objects for per-frame data |
+| Accounts & data | Supabase (Postgres + Auth) reached only from server actions via `@supabase/ssr`; zod validation |
 | Content | All copy and product data (10 scents, notes, moods, bottle shapes) in one data file |
 | Assets | Poly Haven CC0 HDRI + plaster / walnut / marble textures; CC0 / public-domain perfume-bottle photos; Fraunces, Manrope, Anton via `next/font` |
-| Hosting | Vercel |
+| Hosting | Vercel, region Mumbai (next to the database) |
 
 ## Build and deploy
 
 ```
 install dependencies
-production build   → Next.js statically generates "/" and all ten "/extrait/<scent>" pages
+database           → apply the SQL migrations (tables, row-level security, checkout + limiter functions)
+environment        → database URL, publishable key and the limiter secret, set on the server only
+production build   → Next.js statically generates "/" and all ten "/extrait/<scent>" pages;
+                     account and checkout pages are rendered on the server per request
 deploy             → Vercel (framework preset: Next.js)
 ```
 
-Static pages + client-side WebGL: there is no server work per request. Everything heavy (fonts, HDRI, textures, shader
-compilation) happens in the browser behind the preloader.
+The scroll pages are static + client-side WebGL: there is no server work per request for them. Everything heavy (fonts,
+HDRI, textures, shader compilation) happens in the browser behind the preloader. Only the account pages, sign-in and
+checkout do server work.
 
 ## Built in stages
 
@@ -44,6 +49,7 @@ continuity, docking accuracy), on an Intel UHD laptop GPU.
 | 11 | Photos + menu | Free-licence perfume-bottle photos in every photo slot, a working full-screen menu, real contact email |
 | 12 | Bag + French | Slide-in bag with quantities, subtotal and demo checkout; full EN / FR translation; both remembered between visits |
 | 13 | Sound | Web Audio effects synthesised live (spray, bloom, glass clink, whoosh, ticks, swishes, chime); on/off button, remembered; levels measured offline so no effect clips |
+| 14 | Accounts & orders | Sign-up / sign-in / reset, the bag saved to the account, checkout that places real numbered orders (no payment), order history, delete-my-data; row-level security, attempt limits, leaked-password check, security headers. Tested end to end in headless Chrome, plus direct tampering attempts against the database API (all refused) |
 
 ## Performance fixes that mattered
 

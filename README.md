@@ -64,7 +64,9 @@ it follows your cursor, flies into its product page, turns, docks, dives through
 | 📸 **Worn & wanted** | A draggable arc of campaign photos with Atelier / Campaign / Night / Skin filters |
 | 🎨 **Ten moods → contact → footer** | A colour-study gallery, a dark contact section with cursor mist, a magnetic orb that sprays on click, copy-to-clipboard email, and a giant wordmark |
 | ☰ **Menu** | A full-screen menu: the ten scents (each flies its bottle to its page), every section of the page, and contact |
-| 🛍️ **Bag** | “Add to bag” on every scent opens a slide-in bag: quantities, subtotal and a demo checkout (nothing is charged). The bag is remembered between visits |
+| 🛍️ **Bag** | “Add to bag” on every scent opens a slide-in bag with quantities and a subtotal. Visitors keep it in the browser; signed-in visitors keep it in their account, so it follows them to any device |
+| 👤 **Accounts & orders** | Create an account with email + password, sign in, reset a forgotten password. Check out with a delivery address to place a real order (no card, nothing is charged): it gets a number, a confirmation page and a place in “Your orders”. Change your name or password, sign out, or delete your ÉCORCE data |
+| 🔐 **Security** | Session in httpOnly cookies only, prices checked on the server, row-level security in the database, attempt limits on sign-in and sign-up, a leaked-password check, a strict Content Security Policy and the usual security headers |
 | 🇫🇷 **English / Français** | The EN / FR switch translates the whole site in place — copy, all ten scents and every note — without reloading or moving the bottle |
 | 🔊 **Sound** | Soft sound effects made live in the browser — no audio files: a spray hiss while you hold, a chord on the bloom, a glass clink and a whoosh when a bottle flies, ratchet ticks on the carousels, swishes for the menu and bag, a chime on “Add to bag”. Sound starts on your first click; the header button (in the menu on phones) turns it off and the choice is remembered |
 | 📱 **Phones** | Phone layouts for every section, touch swipe / tap / hold, lighter 3D (lower pixel ratio, lighter refraction, smaller textures) |
@@ -97,8 +99,12 @@ it follows your cursor, flies into its product page, turns, docks, dives through
     <td><img src="docs/screenshots/13-menu.jpg" alt="Full-screen menu: the collection, page sections and contact" /></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/14-bag.jpg" alt="The bag: quantities, subtotal and the demo checkout" /></td>
+    <td><img src="docs/screenshots/14-bag.jpg" alt="The bag: quantities and subtotal" /></td>
     <td><img src="docs/screenshots/15-french.jpg" alt="The product page in French" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/17-checkout.jpg" alt="Checkout: delivery address and the bag, priced on the server" /></td>
+    <td><img src="docs/screenshots/18-order-placed.jpg" alt="Order placed: number, summary and delivery address" /></td>
   </tr>
 </table>
 
@@ -107,6 +113,8 @@ it follows your cursor, flies into its product page, turns, docks, dives through
 <img src="docs/screenshots/12-phone.jpg" alt="Phone layouts: home, hero, story split screen, composition" width="100%" />
 
 <p align="center"><img src="docs/screenshots/16-phone-bag.jpg" alt="Phone: Add to bag on the product hero, and the bag in French" width="60%" /></p>
+
+<p align="center"><img src="docs/screenshots/19-phone-sign-up.jpg" alt="Phone: create an account" width="30%" /></p>
 
 ## 🧠 How it works
 
@@ -123,11 +131,15 @@ The short version — the full write-up is in **[docs/HOW-IT-WORKS.md](docs/HOW-
   re-renders the text only — the 3D scene and the scroll position stay put. The bag and the chosen language are saved in the browser.
 - **Sound with no audio files.** Every effect is synthesised on the spot with the Web Audio API (filtered noise for mist and air,
   tuned partials for glass), so there is nothing to download and nothing to license. It waits for the visitor's first click, as browsers require.
+- **Accounts without exposing the database.** The browser never talks to the database: sign-in, the bag and checkout all go
+  through server actions, and the session lives only in httpOnly cookies. Prices are looked up on the server when an order is
+  placed, and Postgres row-level security means each account can only ever read its own bag and orders.
 
 ## 🛠️ How it builds
 
 Stage-by-stage build log, tools and the performance fixes are in **[docs/HOW-IT-BUILDS.md](docs/HOW-IT-BUILDS.md)**.
-In one line: Next.js (App Router, TypeScript) statically generates the home page and all ten product pages, and Vercel serves them.
+In one line: Next.js (App Router, TypeScript) statically generates the home page and all ten product pages; the account and
+checkout pages render on the server against Supabase (Postgres + Auth), and Vercel serves it all from Mumbai, next to the database.
 
 ## 📦 Assets in this repo
 
