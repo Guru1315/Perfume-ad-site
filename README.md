@@ -7,6 +7,9 @@
 <br/>
 
 [![Live Site](https://img.shields.io/badge/▶_Live_Site-guru-perfume--ad--site.vercel.app-6e1a1e?style=for-the-badge&labelColor=2b1416)](https://guru-perfume-ad-site.vercel.app)
+[![Install the app](https://img.shields.io/badge/📲_Install_the_app-Chrome_·_Edge_·_Android_·_iPhone-c9a04e?style=for-the-badge&labelColor=2b1416)](#-install-the-app)
+
+**Live:** [https://guru-perfume-ad-site.vercel.app](https://guru-perfume-ad-site.vercel.app)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white)
@@ -46,6 +49,40 @@ it follows your cursor, flies into its product page, turns, docks, dives through
 ### 👉 [Open the live site](https://guru-perfume-ad-site.vercel.app) — hold to spray, drag the bottles, then open one and scroll.
 
 </div>
+
+---
+
+## 📲 Install the app
+
+<img src="docs/media/app-icon.png" alt="The ÉCORCE app icon: a cream perfume bottle with a gold drop on wine red" width="72" align="right" />
+
+ÉCORCE installs like an app from **[guru-perfume-ad-site.vercel.app](https://guru-perfume-ad-site.vercel.app)** — no app store.
+It opens in its own window with its own icon, and if the connection drops it shows an ÉCORCE offline card instead of the browser's error page.
+
+**On a computer — Chrome or Edge (Windows, macOS, Linux, ChromeOS)**
+
+1. Open [the live site](https://guru-perfume-ad-site.vercel.app) in Chrome or Edge.
+2. Open the site's **Menu** (top right) and choose **Install the app**.
+   Or click the install icon at the right end of the address bar, or use the browser's **⋮** menu → **Cast, save and share** → **Install ÉCORCE**.
+3. Click **Install**. ÉCORCE opens in its own window and is added to your Start menu, Applications folder, taskbar or Dock.
+
+**On an Android phone — Chrome**
+
+1. Open [the live site](https://guru-perfume-ad-site.vercel.app) in Chrome.
+2. Tap **Menu** → **Install the app**, or Chrome's **⋮** menu → **Install app** (on older versions, **Add to Home screen**).
+3. Tap **Install**. The ÉCORCE icon appears on your home screen and in your app drawer.
+
+**On an iPhone or iPad — Safari**
+
+1. Open [the live site](https://guru-perfume-ad-site.vercel.app) in Safari.
+2. Tap the **Share** button (the square with an arrow).
+3. Tap **Add to Home Screen**, then **Add**.
+
+The site's **Install the app** entry only shows in browsers that can install it, and disappears once ÉCORCE is installed.
+Right-click (computer) or long-press (Android) the app icon for a shortcut to **Your account & orders**.
+
+**To remove it:** on a computer, open the app, click **⋮** at the top right of its window → **Uninstall ÉCORCE**;
+on Android, long-press the icon → **Uninstall**; on iPhone, long-press the icon → **Remove App**.
 
 ---
 
